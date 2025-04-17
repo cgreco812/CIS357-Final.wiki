@@ -42,7 +42,7 @@ To follow this tutorial, you'll need:
 
 3. **Download the MNIST CoreML Model**:
    - For this tutorial, we'll use a pre-trained MNIST classifier model
-   - Download the model file from [Apple's Machine Learning page](https://developer.apple.com/machine-learning/models/) or create your own using CreateML
+   - Download the model file from [Apple's Machine Learning page](https://developer.apple.com/machine-learning/models/) or create your own using [CreateML](https://developer.apple.com/machine-learning/create-ml/)
 
 4. **Add the MNIST Model to Your Project**:
    - Drag the .mlmodel file into your Xcode project
@@ -303,7 +303,9 @@ private func generateNumber() -> Int {
 
 Now we can begin working with the model. If you spent any time messing around with the MNIST model then you may have noticed that the model expects a `CVPixelBuffer` as an input for the image, so we will have to convert are `pixels` array into a `CVPixelBuffer`. This is a drawback of using the pretrained model from [Apple's Machine Learning page](https://developer.apple.com/machine-learning/models/) because if we created the model on our own we could've specified a different input.
 
-Additionally, in order to get accurate results from our model the image must be in the same format of the data the model was trained on. For background, the MNIST model that we are using was trained on grayscale images size 28 x 28 with white numbers on black text. Luckily for use the images are already grayscale and 28 x 28, but we have black numbers on white text. So before we give the data to our model we need to invert the color.
+Additionally, in order to get accurate results from our model the image must be in the same format of the data the model was trained on. For background, the MNIST model that we are using was trained on grayscale images size 28 x 28 with white numbers on black text. Luckily for use the images are already grayscale and 28 x 28, but we have black numbers on white text. So before we give the data to our model we need to invert the color to follow the format below.
+
+![Number Drawer App Screenshot](https://github.com/cgreco812/CIS357-Final/blob/main/images/mnist_digit.png)
 
 Let's create a function solves both of these problems. The functio will create our `CVPixelBuffer` and invert the color for our image. Call this function `createMNISTImage()`:
 
@@ -403,3 +405,29 @@ private func predictNumber(pixels: [Double]) -> Int64 {
     }
 }
 ```
+
+# Further Discussion/Conclusions
+
+### Alernative Model/Frameworks
+For those who are not a fan of the pre-trained MNIST model used in this tutorial, a custom model could be trained using [CreateMl](https://developer.apple.com/machine-learning/create-ml/). Additionally, if you are not a fan of the CreateMl framework, you could create a model using [Tensorflow](https://www.tensorflow.org/) or [Pytorch](https://pytorch.org/). Both of these libraries have options to convert your model to a `CoreMl` model once you are done training it. Or alternatively there is [Pytourch Mobile](https://pytorch.org/mobile/ios/) which allow you to use your model on mobile devices without using `CoreMl`.
+
+### Alternative Approaches for drawing
+
+The 28x28 grid of `CGRects` was simple and worked well for this tutorial. However, there are several alternative ways to impletement this functionality:
+
+1. **Using UIKit's Drawing Capabilities**:
+   - `PencilKit` provides sophisticated drawing capabilities
+   - `UIGraphicsImageRenderer` could be used to capture drawings at any resolution
+
+2. **SwiftUI Canvas**:
+   - Use SwiftUI's `Canvas` view for more direct drawing control
+   - Implement custom paths and strokes for smoother lines
+   - Create more sophisticated drawing tools with pressure sensitivity support
+   - Allow for vector-based drawing that can be easily scaled
+
+# See Also
+
+The following tutorials have been very helpful while creating this app:
+
+  - [SwiftUI Number Recognizer](https://www.youtube.com/watch?v=9OvzFjGtOYE&t=631s)
+  - [Connecting SwiftUI to Core ML](https://www.youtube.com/watch?v=rUikf6LYiCs&t=642s)
