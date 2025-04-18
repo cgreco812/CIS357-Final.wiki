@@ -406,6 +406,8 @@ private func predictNumber(pixels: [Double]) -> Int64 {
 }
 ```
 
+In this code we initialize our model, and pass it our formatted image buffer to predict on. Once the model is done predicting we can access the models confidence score for each digit in the `labelProbabilities` attribute which is a dictionary with Int64 as the keys (This may be named differently if working with a different model). Finally we get the number that the model believes we showed it, which is stored in the `classLabel` attribute. This value could also be retrieved manually be finding the digit with the highest confidence. 
+
 # Further Discussion/Conclusions
 
 Now that we have built the Number Drawer using a 28 x 28 grid of `CGRects` with a gesture recognized for the user to draw on, and pre-trained model to predict the image, lets explore alternative approaches.
