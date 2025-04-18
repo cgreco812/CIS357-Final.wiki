@@ -377,7 +377,7 @@ Now that we have our `CVPixelBuffer` and it is formatted correctly, we can add t
 
 ```Swift
 private func predictNumber(pixels: [Double]) -> Int64 {
-    guard let cgImage = createMNISTImage(from: pixels) else {
+    guard let buffer = createMNISTImage(from: pixels) else {
         print("Failed to create image from drawing")
         return -1
     }
@@ -385,7 +385,7 @@ private func predictNumber(pixels: [Double]) -> Int64 {
     let model = try? MNISTClassifier(configuration: .init())
     
     do {
-        let prediction = try model?.prediction(image: cgImage)
+        let prediction = try model?.prediction(image: buffer)
         
         if let classes = prediction?.labelProbabilities {
             let decimalScore = classes[Int64(targetNumber)]
