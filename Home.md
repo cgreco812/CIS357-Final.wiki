@@ -5,18 +5,18 @@
 This tutorial will guide you through creating "Number Drawer," an interactive SwiftUI app that challenges users to draw digits which are then recognized using machine learning. The app utilizes CoreML with a pre-trained MNIST classifier model to analyze hand-drawn digits and score the user based on how confidently the model says they've drawn the requested number.
 
 In the Number Drawer app:
-1. Users are presented with a welcome screen
-2. Upon tapping play, they're given a target digit to draw (0-9)
-3. They can draw the digit on a grid using touch gestures
-4. The app uses machine learning to recognize the drawn digit
-5. Users receive a score based on how confident the model is that they've drawn the correct digit
-6. They can clear their drawing or toggle between drawing and erasing modes
+1. The user is given a target digit to draw (0-9)
 
-By the end of this tutorial, you'll have built an interactive app that demonstrates how to:
-- Create custom drawing interfaces in SwiftUI
-- Integrate CoreML models for real-time inference
-- Process user input for machine learning predictions
-- Build a game-like experience with scoring
+![Blank app asking for using to draw the number 2](https://github.com/cgreco812/CIS357-Final/blob/main/images/2%20no%20drawing)
+
+2. They can draw the digit on a grid using touch gestures
+
+![Number 2 is drawn](https://github.com/cgreco812/CIS357-Final/blob/main/images/2%20with%20drawing)
+
+3. The app uses a machine learning model to recognize the drawn digit
+4. Users receive a score based on how confident the model is that they've drawn the correct digit
+
+![Alert showing score is ](https://github.com/cgreco812/CIS357-Final/blob/main/images/Alert)
 
 ## Getting Started
 
@@ -231,7 +231,7 @@ struct ContentView: View {
                 
                 Button("Attempt") {
                     //This function will be added later on
-                    guess = predictNumber(pixels: pixels) //Uses the model to pridict the results
+                    _ = predictNumber(pixels: pixels) //Uses the model to predict the results
                     showingAlert = true
                 }
                 
@@ -397,8 +397,8 @@ private func predictNumber(pixels: [Double]) -> Int64 {
         guard let guess = prediction?.classLabel else {
             return -1
         }
-                
-        return guess
+        //This value will not be used but can be helpful if you add additional functionalities       
+        return guess //Return what the model thinks the digit is
     } catch {
         print("error making predictions")
         return -1
@@ -408,12 +408,14 @@ private func predictNumber(pixels: [Double]) -> Int64 {
 
 # Further Discussion/Conclusions
 
+Now that we have built the Number Drawer using a 28 x 28 grid of `CGRects` with a gesture recognized for the user to draw on, and pre-trained model to predict the image, lets explore alternative approaches.
+
 ### Alernative Model/Frameworks
 For those who are not a fan of the pre-trained MNIST model used in this tutorial, a custom model could be trained using [CreateMl](https://developer.apple.com/machine-learning/create-ml/). Additionally, if you are not a fan of the CreateMl framework, you could create a model using [Tensorflow](https://www.tensorflow.org/) or [Pytorch](https://pytorch.org/). Both of these libraries have options to convert your model to a `CoreMl` model once you are done training it. Or alternatively there is [Pytourch Mobile](https://pytorch.org/mobile/ios/) which allow you to use your model on mobile devices without using `CoreMl`.
 
 ### Alternative Approaches for drawing
 
-The 28x28 grid of `CGRects` was simple and worked well for this tutorial. However, there are several alternative ways to impletement this functionality:
+The 28x28 grid of `CGRects` was simple and worked well for this tutorial. However, there are several alternative ways to impalement this functionality:
 
 1. **Using UIKit's Drawing Capabilities**:
    - `PencilKit` provides sophisticated drawing capabilities
